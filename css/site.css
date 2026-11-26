@@ -154,3 +154,17 @@ footer{padding:32px 0 48px;color:var(--soft);font-size:13.5px;border-top:1px sol
 .chain span{border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--card)}
 .chain i{font-style:normal;color:var(--soft)}
 .card .meta+.links,.card .points+.links{margin-top:auto}
+.ah{font-size:20px;margin:0 0 16px;letter-spacing:-.01em}
+.ap{margin:-8px 0 20px;color:var(--soft);font-size:15px}
+.time li span small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skills>div{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.skills h4{margin:0 0 10px;font-size:14px;color:var(--green)}
+.skills dl{margin:0;display:grid;gap:10px}
+.skills dt{font-weight:650;font-size:15px}.skills dd{margin:0;font-size:14px;color:var(--soft)}
+table.aw{width:100%;border-collapse:collapse;font-size:14.5px;border-top:1px solid var(--line)}
+table.aw td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.aw td:first-child{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums;width:6.5em}
+table.aw td:last-child{color:var(--soft);font-size:13.5px}
+@media (max-width:960px){.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.skills{grid-template-columns:1fr}table.aw td:last-child{display:none}}
