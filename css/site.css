@@ -7,12 +7,12 @@ COLOUR and TYPE: 흰 배경, 먹색 #1B2420, 깊은 녹색 #2D5A45(포인트만)
 LAYOUT: 홈은 모니터 첫 화면 뒤 게임, XR·연구, 교육·AI, About. 상세 페이지는 같은 토큰 사용
 */
 @font-face{font-family:SUIT;src:url(../fonts/SUIT-Variable.woff2) format("woff2-variations");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --paper:light-dark(#FFFFFF,#121815);--ink:light-dark(#1B2420,#E4E9E3);--green:light-dark(#2D5A45,#8DBBA2);
 --soft:color-mix(in srgb,var(--ink) 62%,var(--paper));--line:color-mix(in srgb,var(--ink) 11%,var(--paper));
 --card:color-mix(in srgb,var(--paper) 55%,light-dark(#fff,#1B2420));--tint:color-mix(in srgb,var(--green) 9%,var(--paper));
 --wall:#FBFAF6;--bezel:#1B2420;--sink:#1B2420;--sgreen:#2D5A45;--sline:#E3E5DF}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 SUIT,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
