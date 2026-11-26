@@ -33,10 +33,10 @@
 <div class="cap"><span>2D 리듬 러닝 액션, 메인 프로그래머</span><em>보기</em></div>
 </a>
 <div class="icons">
-<a class="ico" href="#games"><svg><use href="#folder"/><path d="M15 25h16M19 21v8M27 24h.01M30 27h.01" stroke="#2D5A45" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>게임</a>
-<a class="ico" href="#xr"><svg><use href="#folder"/><path d="M13 22h20v8h-6l-2-3h-4l-2 3h-6z" stroke="#2D5A45" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>XR · 연구</a>
-<a class="ico" href="#teach"><svg><use href="#folder"/><path d="M14 23l9-4 9 4-9 4zM18 25v4c3 2 7 2 10 0v-4" stroke="#2D5A45" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>교육 · AI</a>
-<a class="ico" href="#about"><svg><use href="#folder"/><circle cx="23" cy="22" r="3.4" stroke="#2D5A45" stroke-width="2" fill="none"/><path d="M16.5 32c1-4 4-5.5 6.5-5.5s5.5 1.5 6.5 5.5" stroke="#2D5A45" stroke-width="2" stroke-linecap="round" fill="none"/></svg>About</a>
+<a class="ico" href="#games"><svg><use href="#folder"/><g fill="none" stroke="#2D5A45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 19.5h13a4.5 4.5 0 0 1 4.4 3.6l.9 4.6a2.6 2.6 0 0 1-4.6 2.1l-2-2.6h-10.4l-2 2.6a2.6 2.6 0 0 1-4.6-2.1l.9-4.6a4.5 4.5 0 0 1 4.4-3.6z"/><path d="M16.5 22.6v3.4M14.8 24.3h3.4"/></g><circle cx="28.6" cy="23.4" r="1.05" fill="#2D5A45"/><circle cx="31" cy="25.6" r="1.05" fill="#2D5A45"/></svg>게임</a>
+<a class="ico" href="#xr"><svg><use href="#folder"/><path d="M13 22h20v8h-6l-2-3h-4l-2 3h-6z" stroke="#2D5A45" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg>XR · 연구</a>
+<a class="ico" href="#teach"><svg><use href="#folder"/><path d="M14 23l9-4 9 4-9 4zM18 25v4c3 2 7 2 10 0v-4" stroke="#2D5A45" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg>교육 · AI</a>
+<a class="ico" href="#about"><svg><use href="#folder"/><circle cx="23" cy="22" r="3.4" stroke="#2D5A45" stroke-width="1.8" fill="none"/><path d="M16.5 32c1-4 4-5.5 6.5-5.5s5.5 1.5 6.5 5.5" stroke="#2D5A45" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>About</a>
 </div>
 </div>
 <nav class="dock" aria-label="바로가기">
@@ -144,21 +144,39 @@
 </div>
 <ul class="list">
 <li><b>생성형 AI와 프로젝션 맵핑으로 만든 실내 3D 공간</b><span>Stable Diffusion 이미지에서 원근을 추출해 Blender로 모델링하고 ControlNet으로 텍스처를 재생성했습니다.</span></li>
+<li><b>몽트론 운동 인식 고도화</b><span>카메라 자세 판정과 족압 매트 걸음 수가 따로 계산돼 자세가 무너져도 횟수가 오르던 문제를, 두 값을 합쳐 밸런스가 맞을 때만 세도록 해결했습니다.</span></li>
 <li><b>AR 학교 길 안내 앱</b><span>1인 개발. 지도 API 경로를 AR 화살표로 안내하고, 하버사인 공식으로 남은 거리를 계산했습니다.</span></li>
 <li><b>객체 인식 결과로 3D 매대 자동 구성</b><span>인식된 상품의 위치·크기로 Unity 3D 매대 박스를 자동 생성하고 상품 이미지를 입혔습니다.</span></li>
 </ul>
 </div></section>
 
 <section class="band" id="teach"><div class="wrap">
-<div class="head"><h2>교육 · AI</h2><p>게임 밖에서도 AI 도구를 직접 익혀 쓰고, 처음 쓰는 사람도 따라올 수 있게 가르쳐 왔습니다. 여기서 익힌 도구는 다시 게임 개발에 씁니다.</p></div>
+<div class="head"><h2>교육 · AI</h2><p>게임 밖에서도 AI 도구를 직접 익혀 쓰고, 처음 쓰는 사람도 따라올 수 있게 가르쳐 왔습니다. 필요한 도구는 직접 만들고, 수업에서 익힌 도구는 다시 게임 개발에 씁니다.</p></div>
 <div class="two">
-<article class="card"><img src="img/meetingbot.webp" alt="회의록 봇 실행 로그"><p class="genre">직접 만든 도구</p><h3>회의록 자동화 봇</h3><p class="lead">Meowody 팀의 디스코드 회의를 화자별로 녹음하고, Whisper로 받아써 Gemini가 결정 사항과 할 일을 노션에 정리합니다.</p>
-<ul class="points"><li>실제 팀 회의에 약 12회 사용했고, 채팅 내용까지 기록하도록 개선했습니다.</li></ul></article>
-<article class="card"><p class="genre">러플, 2026.03 – 현재</p><h3>생성형 AI 창작 교육</h3>
-<div class="stats"><div><b>약 100회</b>발달장애 학생 대상 창작 수업</div><div><b>11회</b>교사 대상 AI 활용 연수</div></div>
-<p class="lead">ChatGPT, Suno, Higgsfield 등 여러 도구를 직접 익혀 교안으로 만들고, 학생이 주제와 장면을 먼저 정한 뒤 AI가 표현을 돕는 방식으로 수업했습니다.</p>
-<ul class="points"><li>스마일게이트 희망스튜디오 Hope Creator 7기로 아동센터 초·중등 창작 멘토링도 하고 있습니다.</li></ul></article>
+<article class="card"><img src="img/meetingbot.webp" alt="회의록 봇 테스트 실행 로그"><p class="genre">직접 만든 도구, Meowody 팀 회의용</p><h3>회의록 자동화 봇</h3>
+<p class="lead">회의가 길어지면 앞에서 나온 결정을 잊기 쉬웠습니다. 디스코드 음성 회의를 받아쓰고, Gemini가 안건·결정 사항·할 일(담당자, 기한)로 요약해 노션에 기록하도록 만들었습니다.</p>
+<div class="chain"><span>음성·채팅 수집</span><i>→</i><span>화자별 녹음</span><i>→</i><span>Whisper 받아쓰기</span><i>→</i><span>Gemini 요약</span><i>→</i><span>노션 회의록</span></div>
+<ul class="points" style="margin-top:18px">
+<li><b>화자 구분</b> 음성으로 화자를 추정하지 않고, 디스코드가 참여자별 음성을 따로 받는 점을 이용해 사람마다 따로 녹음했습니다.</li>
+<li><b>환각 줄이기</b> 짧은 조각 대신 연속된 트랙으로 받아쓰고, 없는 문장은 패턴과 확신도로 걸러 이유와 함께 남겼습니다.</li>
+<li><b>실패에 강하게</b> 요약이 실패해도 전사본이 남도록 먼저 저장하고, 실패한 단계부터 다시 실행하게 했습니다.</li>
+</ul>
+<dl class="meta"><dt>사용</dt><dd>실제 팀 회의 약 12회, 1분 회의를 녹음 종료 22초 만에 기록</dd><dt>기술</dt><dd>Node.js, TypeScript, Python, Whisper, Gemini, Notion API</dd></dl>
+<div class="links"><a class="btn main" href="projects/meeting-bot.html">자세히 보기</a></div></article>
+<article class="card"><p class="genre">러플, AI 활용 교육 강사, 2026.03 – 현재</p><h3>생성형 AI 창작 교육</h3>
+<div class="stats"><div><b>약 100회</b>발달장애인 대상 창작 수업</div><div><b>11회</b>교사 대상 AI 활용 연수</div></div>
+<dl class="meta"><dt>기관</dt><dd>이룸고등학교, 대구대학교, 대구발달장애인훈련센터, 대구보건학교</dd><dt>도구</dt><dd>ChatGPT, Suno, Kling, Higgsfield, CapCut, Canva</dd></dl>
+<ul class="points">
+<li><b>다양한 AI 도구를 콘텐츠로</b> 여러 도구의 사용법을 직접 익혀 이미지·음악·영상 콘텐츠와 수업 자료로 만들었습니다.</li>
+<li><b>AI가 낯선 사람도 만들 수 있게</b> 과정을 단계로 나누고, 예시 프롬프트와 자료를 패들렛으로 공유했습니다.</li>
+<li><b>AI와 함께 만드는 가이드라인</b> 주제·장면·분위기는 학생이 먼저 정하고 AI는 표현을 돕도록 해, AI에 끌려가지 않는 창작을 지도했습니다.</li>
+<li><b>배운 것을 게임 개발로</b> 수업에서 익힌 도구로 Ghost Route 음성 36개(ElevenLabs)와 Roll to Debut 배경음악(Suno)을 만들었습니다.</li>
+</ul>
+<div class="links"><a class="btn main" href="projects/ai-class.html">커리큘럼 보기</a></div></article>
 </div>
+<ul class="list">
+<li><b>스마일게이트 희망스튜디오 Hope Creator 7기</b><span>2026.09 – 현재. 아동센터 초·중등 학생과 20주 동안 창작 활동을 하는 멘토링입니다. 멘토 3명이 멘티 약 10명과 함께하며, 학생이 이미지 생성 도구를 직접 다뤄 보도록 돕습니다.</span></li>
+</ul>
 </div></section>
 
 <section class="band" id="about"><div class="wrap">

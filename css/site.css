@@ -150,3 +150,7 @@ ul.points b{font-weight:650}
 footer{padding:32px 0 48px;color:var(--soft);font-size:13.5px;border-top:1px solid var(--line)}
 @media (max-width:960px){.desk{grid-template-columns:minmax(0,1fr) auto}.win{display:none}.feature,.feature.flip{grid-template-columns:1fr}.feature.flip .media{order:0}.trio{grid-template-columns:1fr 1fr}.head{grid-template-columns:1fr}}
 @media (max-width:640px){nav.menu{display:none}.screen{aspect-ratio:auto}.desk{grid-template-columns:1fr;padding-bottom:20px}.icons{grid-template-columns:repeat(4,1fr);justify-items:center}.dock{flex-wrap:wrap;justify-content:center}.dock{gap:2px;padding:8px 6px 6px}.dock a,.dock button{min-width:58px}.neck{height:28px}.trio,.two{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:10px}.row img,.row .ph{width:100%}.list li,.time li{grid-template-columns:1fr;gap:4px}.bezel{padding:8px;border-radius:14px}}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px;font-size:13.5px}
+.chain span{border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--card)}
+.chain i{font-style:normal;color:var(--soft)}
+.card .meta+.links,.card .points+.links{margin-top:auto}

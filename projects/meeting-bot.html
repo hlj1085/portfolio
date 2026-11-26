@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회의록 자동화 봇 · 정혜리</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">정혜리</a>
+<nav class="menu" aria-label="주요 메뉴"><a href="../index.html#games">게임</a><a href="../index.html#xr">XR · 연구</a><a href="../index.html#teach">교육 · AI</a><a href="../index.html#about">About</a></nav>
+</div></header>
+<main class="wrap">
+<section class="p-hero">
+<p class="crumb"><a href="../index.html#teach">교육 · AI</a> / 회의록 자동화 봇</p>
+<div class="p-top">
+<div><div class="video" style="cursor:default"><img src="../img/meetingbot.webp" alt="회의록 봇 테스트 실행 로그"></div><div class="vnote"><span>테스트 실행 로그. 1분 분량 회의를 녹음 종료 22초 만에 노션 회의록으로 기록</span></div></div>
+<div>
+<p class="genre">직접 만든 도구, Meowody 팀 회의용</p>
+<h1>회의록 자동화 봇</h1>
+<p class="lead">회의가 길어지면 앞에서 나온 결정을 잊기 쉬웠습니다. 디스코드 음성 회의를 받아쓰고, Gemini가 안건·결정 사항·할 일(담당자, 기한)로 요약해 노션에 기록하도록 만들었습니다.</p>
+<dl class="meta"><dt>용도</dt><dd>Meowody 팀 디스코드 회의 기록</dd><dt>개발</dt><dd>직접 개발</dd><dt>기술</dt><dd>Node.js, TypeScript, Python, Discord, Whisper, Gemini, Notion API</dd><dt>사용</dt><dd>실제 팀 회의 약 12회</dd></dl>
+</div>
+</div>
+
+</section>
+<div class="p-body">
+<nav class="toc" aria-label="이 페이지의 내용"><p>이 페이지에서</p><a href="#flow">전체 흐름</a><a href="#core">핵심 문제와 해결</a><a href="#result">결과와 개선</a></nav>
+<div><section class="sec" id="flow"><h2>전체 흐름</h2><p class="lead">회의가 끝나면 사람 손을 거치지 않고 노션에 회의록이 올라가도록 다섯 단계로 나눴습니다.</p><div class="pipe" role="img" aria-label="음성과 채팅을 모아 화자별로 녹음하고 Whisper로 받아쓴 뒤 Gemini로 요약해 노션에 올리는 흐름"><div class="node"><b>음성·채팅 수집</b><span>Discord</span></div><div class="node key"><b>화자별 녹음</b><span>참여자별 트랙</span></div><div class="node"><b>받아쓰기</b><span>Whisper</span></div><div class="node"><b>요약</b><span>Gemini, 안건·결정·할 일</span></div><div class="node"><b>노션 회의록</b><span>Notion API</span></div></div></section><section class="sec" id="core"><h2>핵심 문제와 해결</h2><div class="cols"><div><h3>화자 구분</h3><p>음성으로 화자를 추정하지 않고, 디스코드가 참여자별 음성을 따로 받는 점을 이용해 사람마다 따로 녹음했습니다. 말할 때만 소리가 들어오므로 빈 구간을 무음으로 채워 회의 시간축을 맞췄고, 채팅도 같은 시작 시각 기준으로 정렬했습니다.</p></div><div class="prob"><h3>환각 줄이기</h3><p>짧은 조각을 따로 받아쓰면 Whisper가 없는 문장을 만들어 내는 일이 늘어, 연속된 트랙으로 받아썼습니다. “시청해 주셔서 감사합니다” 같은 문장 패턴과 확신도 기준으로 거르고, 버린 문장은 이유와 함께 남겨 확인할 수 있게 했습니다.</p></div></div></section><section class="sec" id="result"><h2>결과와 개선</h2><div class="cols"><div><h3>실제 회의에 사용</h3><p>팀 회의에 약 12회 사용하며 채팅과 첨부까지 회의록에 합쳤습니다.</p></div><div class="prob"><h3>실패해도 기록이 남게</h3><p>요약이 실패하면 전사본도 남지 않던 문제는, 전사본을 먼저 저장하고 실패한 단계부터 다시 실행하도록 바꿔 해결했습니다.</p></div></div></section></div>
+</div>
+<nav class="pager" aria-label="다른 프로젝트"><a href="meein.html"><small>이전 프로젝트</small><b>메에인</b></a><a class="nx" href="ai-class.html"><small>다음 프로젝트</small><b>생성형 AI 창작 교육</b></a></nav>
+</main>
+<button class="totop" id="toTop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer><div class="wrap">© 2026 정혜리</div></footer>
+<script src="../js/project.js"></script>
+</body>
+</html>
