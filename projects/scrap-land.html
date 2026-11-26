@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrap Land · 정혜리</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">정혜리</a>
+<nav class="menu" aria-label="주요 메뉴"><a href="../index.html#games">게임</a><a href="../index.html#xr">XR · 연구</a><a href="../index.html#teach">교육 · AI</a><a href="../index.html#about">About</a></nav>
+</div></header>
+<main class="wrap">
+<section class="p-hero">
+<p class="crumb"><a href="../index.html#games">게임</a> / Scrap Land</p>
+<div class="p-top">
+<div><button class="video" type="button" data-id="Z9WMlBXOxy8" aria-label="Scrap Land 영상 재생"><img src="../img/scrapland.webp" alt="Scrap Land 타이틀 화면"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><div class="vnote"><span>타이틀 화면. 오염된 지구에서 쓰레기를 모아 생존 도구로 바꾸는 3D 생존 게임</span><a href="https://www.youtube.com/watch?v=Z9WMlBXOxy8">YouTube에서 보기</a></div></div>
+<div>
+<p class="genre">PC 3D 생존 크래프팅</p>
+<h1>Scrap Land</h1>
+<p class="lead">환경이 오염된 지구에서 쓰레기를 모으고 업사이클링해 살아남는 크래프팅 게임입니다. 쓰레기를 줍고, 업사이클링 기계로 제작하고, 상점에 판매하는 세 가지 핵심 재미를 중심으로 만들었습니다.</p>
+<dl class="meta"><dt>기간</dt><dd>2025.03 – 2025.06</dd><dt>인원</dt><dd>4명 (창의설계프로젝트)</dd><dt>플랫폼</dt><dd>PC (Windows)</dd><dt>엔진</dt><dd>Unity, C#</dd><dt>담당</dt><dd>인벤토리·수납함 시스템, 판매·구매 상점</dd><dt>저장소</dt><dd><a href="https://github.com/suyeon419/ScrapLand">github.com/suyeon419/ScrapLand</a></dd></dl>
+</div>
+</div>
+
+</section>
+<div class="p-body">
+<nav class="toc" aria-label="이 페이지의 내용"><p>이 페이지에서</p><a href="#inven">인벤토리·수납함·상점</a><a href="#plan">화면 설계와 일정 관리</a></nav>
+<div><section class="sec" id="inven"><h2>인벤토리·수납함·상점</h2><p class="lead">오픈소스 활용이 과제 조건이었던 프로젝트로, 오픈소스 인벤토리 에셋을 게임 규칙에 맞게 확장했습니다.</p><div class="gal three"><figure><img src="../img/sl-inven.webp" alt="인벤토리 구성. 의류 칸, 내부 인벤토리, 선택 슬롯, 핫바" loading="lazy"><figcaption>인벤토리 구성. 의류 칸, 내부 인벤토리, 선택 슬롯, 핫바</figcaption></figure><figure><img src="../img/sl-chest.webp" alt="수납함. 내 인벤토리(왼쪽)와 수납함(오른쪽) 사이 드래그 앤 드롭" loading="lazy"><figcaption>수납함. 내 인벤토리(왼쪽)와 수납함(오른쪽) 사이 드래그 앤 드롭</figcaption></figure><figure><img src="../img/sl-shop.webp" alt="구매 상점. 업사이클링 기계 목록과 선택한 기계 정보" loading="lazy"><figcaption>구매 상점. 업사이클링 기계 목록과 선택한 기계 정보</figcaption></figure></div><div class="cols"><div><h3>플레이어 인벤토리</h3><p>칸에 맞지 않는 아이템은 착용할 수 없고, 가방을 입으면 내부 칸이 열립니다. 핫바에서 고른 아이템은 캐릭터 오른손에 표시되고, 인게임 하루 단위로 저장됩니다.</p></div><div><h3>수납함</h3><p>수납함을 조준하면 안내 UI가 뜨고 E 키로 엽니다. 드래그 앤 드롭으로 아이템을 옮기고 Tab이나 X 버튼으로 닫으며, 슬롯과 아이템이 바뀌면 바로 저장됩니다.</p></div><div><h3>판매·구매 상점</h3><p>Q 키로 여는 판매 상점에서 아이템을 팔면 코인과 해피지구력을 받으며, 해피지구력은 2회까지만 지급됩니다. 구매 상점에서는 업사이클링 기계를 사고, 코인이나 인벤토리 칸이 부족하면 구매를 막습니다.</p></div></div></section><section class="sec" id="plan"><h2>화면 설계와 일정 관리</h2><div class="split" style="margin-top:0"><figure><img src="../img/sl-flow.webp" alt="Figma 씬 흐름도" loading="lazy"><figcaption>Figma 씬 흐름도. 타이틀부터 각 게임 화면까지의 이동</figcaption></figure><div><div class="cols"><div><h3>화면 설계의 기준</h3><p>사용자가 헷갈리지 않는 UX, 그리고 팀원끼리 다르게 이해하는 부분 없이 만들 게임을 명확히 맞추는 것을 기준으로 삼았습니다. 쓰레기 줍기, 제작, 판매라는 세 가지 핵심 재미를 우선순위로 두고 화면을 설계했습니다.</p></div><div><h3>계획한 일정 지키기</h3><p>요구 사항 명세서와 업무 분장을 바탕으로 간트 차트를 만들고, 계획한 일정을 지키는 데 집중했습니다. 덕분에 일정에 쫓기지 않고 팀원 모두가 체계적으로 개발할 수 있었습니다.</p></div><div><h3>문서화</h3><p>프로젝트 설계서와 최종 보고서를 팀이 함께 작성했습니다.</p></div></div><figure style="margin:22px 0 0;max-width:200px"><img src="../img/sl-gantt.webp" alt="간트 차트" loading="lazy" style="border-radius:10px"><figcaption style="font-size:13.5px;color:var(--soft);margin-top:8px">간트 차트. 기능별 일정과 담당</figcaption></figure></div></div></section></div>
+</div>
+<nav class="pager" aria-label="다른 프로젝트"><a href="ghost-route.html"><small>이전 프로젝트</small><b>Ghost Route</b></a><a class="nx" href="hyakennacht.html"><small>다음 프로젝트</small><b>Hyakennacht</b></a></nav>
+</main>
+<button class="totop" id="toTop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer><div class="wrap">© 2026 정혜리</div></footer>
+<script src="../js/project.js"></script>
+</body>
+</html>

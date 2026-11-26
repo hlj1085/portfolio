@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyakennacht · 정혜리</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">정혜리</a>
+<nav class="menu" aria-label="주요 메뉴"><a href="../index.html#games">게임</a><a href="../index.html#xr">XR · 연구</a><a href="../index.html#teach">교육 · AI</a><a href="../index.html#about">About</a></nav>
+</div></header>
+<main class="wrap">
+<section class="p-hero">
+<p class="crumb"><a href="../index.html#games">게임</a> / Hyakennacht</p>
+<div class="p-top">
+<div><button class="video" type="button" data-id="dWhTeAZod1Y" aria-label="Hyakennacht 영상 재생"><img src="../img/hyakennacht.webp" alt="Hyakennacht 십자형 방 플레이 화면"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><div class="vnote"><span>절차적으로 생성된 십자형 방</span><a href="https://www.youtube.com/watch?v=dWhTeAZod1Y">YouTube에서 보기</a></div></div>
+<div>
+<p class="genre">2D 로그라이크, 동아리 프로젝트</p>
+<h1>Hyakennacht</h1>
+<p class="lead">요괴가 사는 던전을, 스테이지마다 새로 생성되는 방과 복도를 따라 내려가는 로그라이크입니다.</p>
+<dl class="meta"><dt>기간</dt><dd>2025.07 – 2025.09</dd><dt>인원</dt><dd>3명 (프로그래머)</dd><dt>플랫폼</dt><dd>PC (Windows)</dd><dt>엔진</dt><dd>Unity 6, C#, Tilemap</dd><dt>담당</dt><dd>절차적 맵 생성, 스테이지 시스템, 상점, 맵 UI, 스킬 선택 패널</dd><dt>결과</dt><dd>절차적 맵 생성 기법 논문 (제1저자, 한국정보기술학회 동상)</dd></dl>
+</div>
+</div>
+
+</section>
+<div class="p-body">
+<nav class="toc" aria-label="이 페이지의 내용"><p>이 페이지에서</p><a href="#map">방을 붙여 나가는 맵 생성</a></nav>
+<div><section class="sec" id="map"><h2>격자 위에 방을 붙여 나가는 생성 방식</h2><p class="lead">같은 규칙으로도 매번 다른 던전이 나오도록, 격자 위에 방을 하나씩 붙여 나가는 방식으로 맵을 만들었습니다.</p><div class="pipe" role="img" aria-label="시작 방에서 무작위 탐색으로 방을 배치하고 복도로 연결한 뒤 계단과 아이템을 배치하는 과정"><div class="node"><b>시작 방</b><span>격자 중앙</span></div><div class="node key"><b>무작위 탐색</b><span>상하좌우를 무작위 순서로</span></div><div class="node"><b>방 7개 배치</b><span>상점 스테이지는 8개</span></div><div class="node"><b>복도 연결</b><span>연결된 방 사이 폭 3칸</span></div><div class="node"><b>자동 배치</b><span>계단과 아이템</span></div></div><div class="gal "><figure><img src="../img/hk-cross.webp" alt="십자형 방" loading="lazy"><figcaption>십자형 방</figcaption></figure><figure><img src="../img/hk-boss.webp" alt="보스방" loading="lazy"><figcaption>보스방</figcaption></figure><figure><img src="../img/hk-portal.webp" alt="포탈이 있는 방" loading="lazy"><figcaption>포탈이 있는 방</figcaption></figure><figure><img src="../img/hk-corridor.webp" alt="복도로 이어진 방" loading="lazy"><figcaption>복도로 이어진 방</figcaption></figure></div><div class="cols"><div><h3>방 배치</h3><p>시작 방에서 상하좌우를 무작위 순서로 탐색하며 방 7개를 붙이고, 연결된 방 사이에 폭 3칸 복도를 그립니다.</p></div><div><h3>상점 스테이지</h3><p>4, 9, 14 스테이지는 방을 8개로 늘려 상점을 두고, 계단과 아이템을 자동 배치합니다.</p></div><div><h3>스테이지마다 다른 바닥</h3><p>스테이지마다 바닥 타일 세트를 바꾸고, 특수 타일을 1~5% 확률로 섞었습니다.</p></div><div><h3>논문으로 정리</h3><p>이 생성 기법을 제1저자로 논문에 정리했고, 한국정보기술학회 논문경진대회에서 동상을 받았습니다.</p></div></div></section></div>
+</div>
+<nav class="pager" aria-label="다른 프로젝트"><a href="scrap-land.html"><small>이전 프로젝트</small><b>Scrap Land</b></a><a class="nx" href="teunitunteun.html"><small>다음 프로젝트</small><b>트니튼튼</b></a></nav>
+</main>
+<button class="totop" id="toTop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer><div class="wrap">© 2026 정혜리</div></footer>
+<script src="../js/project.js"></script>
+</body>
+</html>

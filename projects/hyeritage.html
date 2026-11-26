@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혜리티지 · 정혜리</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">정혜리</a>
+<nav class="menu" aria-label="주요 메뉴"><a href="../index.html#games">게임</a><a href="../index.html#xr">XR · 연구</a><a href="../index.html#teach">교육 · AI</a><a href="../index.html#about">About</a></nav>
+</div></header>
+<main class="wrap">
+<section class="p-hero">
+<p class="crumb"><a href="../index.html#xr">XR · 연구</a> / 혜리티지</p>
+<div class="p-top">
+<div><button class="video" type="button" data-id="vtnuSXyCON0" aria-label="혜리티지 영상 재생"><img src="../img/hyeritage.webp" alt="경복궁 교태전의 디지털 휴먼"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><div class="vnote"><span>컨트롤러 버튼으로 디지털 휴먼을 불러 음성으로 질문하면 학년에 맞춰 답합니다</span><a href="https://www.youtube.com/watch?v=vtnuSXyCON0">YouTube에서 보기</a></div></div>
+<div>
+<p class="genre">AI 디지털 휴먼 VR 교육 콘텐츠</p>
+<h1>혜리티지</h1>
+<p class="lead">경복궁 교태전에서 디지털 휴먼과 대화하며 조선시대 생활을 배우는 초등학생 대상 VR 체험입니다.</p>
+<dl class="meta"><dt>기간</dt><dd>2025.05 – 2025.09</dd><dt>인원</dt><dd>4명 (팀장)</dd><dt>플랫폼</dt><dd>Meta Quest Pro (HMD)</dd><dt>엔진</dt><dd>Unity 2022.3, FastAPI (GCP), Gemini, FAISS</dd><dt>담당</dt><dd>팀장. 기획, 일정, 발표, 사용자 평가, Unity 시스템 아키텍처 설계</dd><dt>결과</dt><dd>가상융합서비스 개발자 경진대회 장려상 (Meta 대표상)</dd></dl>
+</div>
+</div>
+<p class="note" style="margin-top:24px">팀장으로서 전체 진행과 작업 병합, 발표, 시스템 구조 설계, 사용자 평가를 맡았습니다.</p>
+</section>
+<div class="p-body">
+<nav class="toc" aria-label="이 페이지의 내용"><p>이 페이지에서</p><a href="#play">체험 구성</a><a href="#perf">응답 시간과 사용자 테스트</a></nav>
+<div><section class="sec" id="play"><h2>체험 구성</h2><p class="lead">교태전에 들어가 디지털 휴먼에게 질문하고, 퍼즐과 역할 퀘스트로 조선시대 생활을 체험합니다.</p><div class="gal "><figure><img src="../img/hy-enter.webp" alt="교태전 입장" loading="lazy"><figcaption>교태전 입장</figcaption></figure><figure><img src="../img/hy-qa.webp" alt="질문과 답변 자막" loading="lazy"><figcaption>질문과 답변 자막</figcaption></figure><figure><img src="../img/hy-puzzle.webp" alt="항아리 조각 맞추기" loading="lazy"><figcaption>항아리 조각 맞추기</figcaption></figure><figure><img src="../img/hy-quest.webp" alt="궁녀 역할 퀘스트" loading="lazy"><figcaption>궁녀 역할 퀘스트</figcaption></figure></div></section><section class="sec" id="perf"><h2>응답 시간 측정과 사용자 테스트</h2><p class="lead">답변을 기다리는 시간이 몰입을 깨지 않도록, 대화 흐름을 구간별로 측정해 병목을 찾고 줄여 나갔습니다.</p><div class="pipe" role="img" aria-label="질문 음성이 서버의 STT, RAG, Gemini, TTS를 거쳐 자막과 립싱크로 돌아오는 대화 흐름"><div class="node"><b>Meta Quest Pro</b><span>Unity 클라이언트</span></div><div class="node"><b>FastAPI</b><span>GCP 서버</span></div><div class="node"><b>STT</b><span>음성 인식</span></div><div class="node"><b>RAG</b><span>임베딩 + FAISS</span></div><div class="node key"><b>Gemini</b><span>학년별 응답</span></div><div class="node"><b>TTS</b><span>캐릭터별 목소리</span></div><div class="node"><b>자막·립싱크</b><span>uLipSync</span></div></div><div class="charts"><div><h3>구간별 응답 시간 (평균, 초)</h3><div class="bars"><div class="bar-r"><span>STT</span><span class="t"><i style="width:18.0%"></i></span><b>0.72초</b></div><div class="bar-r"><span>RAG 검색</span><span class="t"><i style="width:9.0%"></i></span><b>0.36초</b></div><div class="bar-r"><span>응답 생성</span><span class="t"><i style="width:87.8%"></i></span><b>3.51초</b></div><div class="bar-r"><span>TTS</span><span class="t"><i style="width:57.5%"></i></span><b>2.30초</b></div></div><small>합계 평균 6.89초, 표준편차 2.52, 최소 4.31, 최대 12.50</small></div><div><h3>초등학생 대상 사용자 테스트 (5점 만점, 2025.09)</h3><div class="bars"><div class="bar-r"><span>재미</span><span class="t"><i style="width:100.0%"></i></span><b>5.0점</b></div><div class="bar-r"><span>현실감</span><span class="t"><i style="width:90.0%"></i></span><b>4.5점</b></div><div class="bar-r"><span>AI 설명 이해도</span><span class="t"><i style="width:90.0%"></i></span><b>4.5점</b></div><div class="bar-r"><span>신체적 편안함</span><span class="t"><i style="width:80.0%"></i></span><b>4.0점</b></div><div class="bar-r"><span>역사 학습 효과</span><span class="t"><i class="low" style="width:70.0%"></i></span><b>3.5점</b></div><div class="bar-r"><span>기기 사용 편의성</span><span class="t"><i class="low" style="width:70.0%"></i></span><b>3.5점</b></div><div class="bar-r"><span>기술 안정성</span><span class="t"><i class="low" style="width:60.0%"></i></span><b>3.0점</b></div></div></div></div><p class="note">3점대 항목은 저학년의 기기 조작 미숙, 역사 용어의 난이도, 외부 네트워크 불안정을 원인으로 분석했습니다.</p></section></div>
+</div>
+<nav class="pager" aria-label="다른 프로젝트"><a href="teunitunteun.html"><small>이전 프로젝트</small><b>트니튼튼</b></a><a class="nx" href="meein.html"><small>다음 프로젝트</small><b>메에인</b></a></nav>
+</main>
+<button class="totop" id="toTop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer><div class="wrap">© 2026 정혜리</div></footer>
+<script src="../js/project.js"></script>
+</body>
+</html>

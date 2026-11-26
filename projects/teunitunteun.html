@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트니튼튼 · 정혜리</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">정혜리</a>
+<nav class="menu" aria-label="주요 메뉴"><a href="../index.html#games">게임</a><a href="../index.html#xr">XR · 연구</a><a href="../index.html#teach">교육 · AI</a><a href="../index.html#about">About</a></nav>
+</div></header>
+<main class="wrap">
+<section class="p-hero">
+<p class="crumb"><a href="../index.html#games">게임</a> / 트니튼튼</p>
+<div class="p-top">
+<div><button class="video" type="button" data-id="oHkHYfQRKzQ" aria-label="트니튼튼 영상 재생"><img src="../img/teunitunteun.webp" alt="트니튼튼 시작 화면과 AR로 불러낸 트니"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><div class="vnote"><span>시작 화면, AR로 불러낸 트니, 채소를 먹는 트니</span><a href="https://www.youtube.com/shorts/oHkHYfQRKzQ">YouTube에서 보기</a></div></div>
+<div>
+<p class="genre">모바일 AR 육성</p>
+<h1>트니튼튼</h1>
+<p class="lead">아이가 먹은 채소를 카메라로 인식해, 그 보상으로 캐릭터 ‘트니’를 키우는 식습관 개선 AR 게임입니다.</p>
+<dl class="meta"><dt>기간</dt><dd>2024.10 – 2024.12</dd><dt>인원</dt><dd>4명</dd><dt>플랫폼</dt><dd>Android (AR)</dd><dt>엔진</dt><dd>Unity, AR, YOLOv8 (Unity Sentis)</dd><dt>담당</dt><dd>UI, 상점, 인벤토리, 코인 시스템, 현실 시간 반영과 저장</dd><dt>저장소</dt><dd><a href="https://github.com/YuMinha/Teuni_Tntn">github.com/YuMinha/Teuni_Tntn</a></dd></dl>
+</div>
+</div>
+<p class="note" style="margin-top:24px">음식 인식(YOLOv8)은 다른 팀원이 담당했고, 저는 인식 결과를 받아 쓰는 UI, 상점, 인벤토리, 코인과 시간·저장 시스템을 맡았습니다.</p>
+</section>
+<div class="p-body">
+<nav class="toc" aria-label="이 페이지의 내용"><p>이 페이지에서</p><a href="#flow">화면 설계와 데이터 흐름</a><a href="#impl">상세 구현</a></nav>
+<div><section class="sec" id="flow"><h2>화면 설계와 데이터 흐름</h2><figure class="wide"><img src="../img/tn-system.webp" alt="시스템 흐름. 식사 인식(왼쪽)에서 얻은 데이터가 증강 현실 육성(오른쪽)으로 이어지는 구조" loading="lazy"><figcaption>시스템 흐름. 식사 인식(왼쪽)에서 얻은 데이터가 증강 현실 육성(오른쪽)으로 이어지는 구조</figcaption></figure><div class="split"><figure><img src="../img/tn-screens.webp" alt="화면 흐름도" loading="lazy" style="max-width:360px"><figcaption>화면 흐름도. 시작, 식사, 키우기, 상점, 냉장고 화면의 이동</figcaption></figure><div class="cols"><div><h3>식사, 코인, 육성의 순환</h3><p>카메라가 식사 장면에서 음식을 인식하면(팀원 담당) 음식 정보가 전달되고, 식사를 마치면 종류별 코인이 쌓입니다. 이 코인으로 산 음식을 트니에게 먹이며 키웁니다.</p></div><div><h3>현실 시간 반영</h3><p>앱을 켜고 끌 때 기기 시간을 받아 그 사이 흐른 시간을 계산해 허기와 청결도에 반영하고, 앱을 켜 둔 동안에도 체력과 청결도가 실시간으로 바뀌게 했습니다.</p></div></div></div></section><section class="sec" id="impl"><h2>상세 구현</h2><div class="gal tall"><figure><img src="../img/tn-meal.webp" alt="식사 결과. 음식 종류별 코인 지급" loading="lazy"><figcaption>식사 결과. 음식 종류별 코인 지급</figcaption></figure><figure><img src="../img/tn-shop.webp" alt="상점. 코인 종류에 맞는 음식 구매" loading="lazy"><figcaption>상점. 코인 종류에 맞는 음식 구매</figcaption></figure><figure><img src="../img/tn-fridge.webp" alt="냉장고. 가진 음식을 골라 먹이기" loading="lazy"><figcaption>냉장고. 가진 음식을 골라 먹이기</figcaption></figure><figure><img src="../img/tn-clean.webp" alt="청결 관리. 시간이 지나면 더러워짐" loading="lazy"><figcaption>청결 관리. 시간이 지나면 더러워짐</figcaption></figure></div><div class="cols"><div><h3>상태 저장</h3><p>인벤토리와 트니의 허기, 청결도 상태를 저장해 앱을 다시 켜도 이어서 키울 수 있게 했습니다.</p></div><div><h3>코인과 상점</h3><p>식사로 얻은 코인을 종류별로 인벤토리에 저장하고, 상점에서는 같은 종류의 코인으로 음식을 사게 했습니다.</p></div><div><h3>팝업과 UI</h3><p>오픈소스 팝업으로 기능 안내와 코인·아이템 부족 알림을 만들고, 성장 바와 화면 이동을 구현했습니다.</p></div></div></section></div>
+</div>
+<nav class="pager" aria-label="다른 프로젝트"><a href="hyakennacht.html"><small>이전 프로젝트</small><b>Hyakennacht</b></a><a class="nx" href="hyeritage.html"><small>다음 프로젝트</small><b>혜리티지</b></a></nav>
+</main>
+<button class="totop" id="toTop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer><div class="wrap">© 2026 정혜리</div></footer>
+<script src="../js/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meowody · 정혜리</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">정혜리</a>
+<nav class="menu" aria-label="주요 메뉴"><a href="../index.html#games">게임</a><a href="../index.html#xr">XR · 연구</a><a href="../index.html#teach">교육 · AI</a><a href="../index.html#about">About</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="p-hero">
+<p class="crumb"><a href="../index.html#games">게임</a> / Meowody</p>
+<div class="p-top">
+<div>
+<button class="video" type="button" id="vid" aria-label="Meowody 플레이 영상 재생">
+<img src="../img/meowody.webp" alt="Meowody 네온시티 스테이지 플레이 화면">
+<span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+</button>
+<div class="vnote"><span>네온시티 스테이지. 장애물을 피해 더블 점프로 전선에 오르는 장면</span><a href="https://www.youtube.com/watch?v=_ECnoIJOBTM">YouTube에서 보기</a></div>
+</div>
+<div>
+<p class="genre">2D 리듬 러닝 액션</p>
+<h1>Meowody</h1>
+<p class="lead">음악의 꿈을 안고 상경한 고양이 ‘루’가 박자에 맞춰 연주할수록 회색 도시에 색이 돌아오는 러닝 액션 게임입니다.</p>
+<dl class="meta">
+<dt>기간</dt><dd>2025.09 – 현재</dd>
+<dt>인원</dt><dd>7명</dd>
+<dt>플랫폼</dt><dd>PC (Windows), Steam 출시 목표</dd>
+<dt>엔진</dt><dd>Unity 6, URP 2D, C#</dd>
+<dt>담당</dt><dd>메인 프로그래머. 게임 플로우, UI 연동, 구조 설계</dd>
+<dt>기여</dt><dd>전체 383커밋 중 145커밋</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<div class="p-body">
+<nav class="toc" aria-label="이 페이지의 내용">
+<p>이 페이지에서</p>
+<a href="#color">흑백에서 컬러로</a>
+<a href="#sequence">대화·시퀀스 시스템</a>
+<a href="#encore">중간 대화·앵콜·다국어</a>
+<a href="#ai">구조 개선과 AI 도구</a>
+</nav>
+
+<div>
+<section class="sec" id="color">
+<h2>흑백에서 컬러로 물드는 연출</h2>
+<p class="lead">흑백 세상을 루가 음악으로 밝힌다는 콘셉트를 화면으로 보여 주기 위해, 연주할 때마다 일부분씩 색이 돌아오는 연출을 목표로 했습니다.</p>
+<div class="cmp" id="cmp">
+<img src="../img/meowody-color.webp" alt="연주 성공 후 컬러화된 구간">
+<img class="top" src="../img/meowody-gray.webp" alt="같은 구간의 흑백 상태">
+<span class="handle"></span>
+<span class="lb l">흑백</span><span class="lb r">연주 성공 후</span>
+</div>
+<label class="cmp-in"><span>흑백</span><input type="range" id="cmpR" min="0" max="100" value="50" aria-label="흑백과 컬러 비교 위치"><span>컬러</span></label>
+<div class="cols">
+<div><h3>물감 텍스처로 부분 컬러화</h3><p>화면 전체를 흑백으로 깔고, 물감이 번지는 모양의 텍스처가 뿌려진 부분만 원래 색이 보이도록 셰이더를 구현했습니다.</p></div>
+<div class="prob"><h3>주인공까지 흑백이 되던 문제</h3><p>셰이더가 화면 전체에 적용되면서 주인공도 흑백이 됐습니다. 카메라를 주인공용과 배경·오브젝트용으로 나눠, 주인공은 어떤 상황에서도 색을 유지하게 했습니다.</p></div>
+<div><h3>컬러화율과 음악 레이어</h3><p>플레이로 얻는 컬러화율에 맞춰 음악 레이어를 하나씩 쌓아, 진행할수록 곡이 완성되도록 구현했습니다.</p></div>
+</div>
+<p class="note">이후 팀 논의에서 화면 가시성을 위해 뒤 배경 레이어부터 앞쪽으로 차례로 물드는 방식으로 바뀌었습니다. 저는 물감 텍스처 셰이더까지의 초기 개발을 맡았고, 지금은 다른 개발자가 이어서 담당하고 있습니다.</p>
+</section>
+
+<section class="sec" id="sequence">
+<h2>대화·시퀀스 시스템</h2>
+<p class="lead">대사 앞뒤로 컷씬과 영상을 자연스럽게 넣고, 앵콜 시스템이 생기면서 대화와 게임 플레이를 끊김 없이 이어야 했습니다. 늘어난 흐름을 한 곳에서 관리하려고 SequenceRunner를 만들었습니다.</p>
+<div class="flow" role="img" aria-label="스테이지 대본 JSON을 SequenceRunner가 읽어 DialogueManager와 CutsceneManager로 이벤트를 넘기는 구조">
+<div class="node"><b>스테이지 대본</b><span>JSON</span></div>
+<div class="arr">→</div>
+<div class="node key"><b>SequenceRunner</b><span>이벤트를 차례로 실행</span></div>
+<div class="arr">→</div>
+<div class="stack"><div class="node"><b>DialogueManager</b><span>대사, 표정, 위치</span></div><div class="node"><b>CutsceneManager</b><span>영상</span></div></div>
+</div>
+<div class="after">시퀀스가 끝나면 <code>START_GAME</code> <code>SHOW_CLEAR_UI</code> <code>SHOW_ENCORE_UI</code> <code>RETURN_TO_LOBBY</code>, 중간 대화는 완료 콜백</div>
+<p class="fcap" style="margin-top:10px">이벤트 하나가 끝날 때마다 SequenceRunner로 돌아와 다음 이벤트를 실행합니다.</p>
+<div class="cols" style="margin-top:0">
+<div><h3>SequenceRunner</h3><p>대본에서 인트로·중간 대화·아웃트로 시퀀스를 찾아 이벤트를 차례로 실행합니다. 대사는 DialogueManager, 영상은 CutsceneManager로 넘기고, 시퀀스가 끝나면 대본에 적힌 다음 동작(게임 시작, 결과창, 앵콜, 로비 복귀)을 실행합니다.</p></div>
+<div><h3>DialogueManager</h3><p>대사마다 화자 위치, 표정 애니메이션, 퇴장을 대본에서 지정하고, 게임이 멈춘 대화에서도 표정이 움직이도록 했습니다. 인트로·아웃트로, 멈춤형, 실시간 2종까지 4가지 방식으로 보여 줍니다.</p></div>
+</div>
+<div class="codehead"><span>스테이지 대본 예시 (파스텔 타운)</span><button type="button" id="copy">복사</button></div>
+<pre class="code" id="json">{ <span class="k">"scriptType"</span>: <span class="s">"Intro"</span>, <span class="k">"events"</span>: [
+  { <span class="k">"type"</span>: <span class="s">"DIALOGUE"</span>, <span class="k">"speaker"</span>: <span class="s">"Kai"</span>, <span class="k">"position"</span>: <span class="s">"Right"</span>,
+    <span class="k">"text"</span>: <span class="s">"파스텔 타운에 온 걸 환영해."</span>, <span class="k">"expression"</span>: <span class="s">"Confident"</span> },
+  <span class="c">…</span>
+  { <span class="k">"type"</span>: <span class="s">"DIALOGUE"</span>, <span class="k">"speaker"</span>: <span class="s">"Kai"</span>, <span class="k">"expression"</span>: <span class="s">"Confident"</span>,
+    <span class="k">"text"</span>: <span class="s">"눈치가 빠르네. 솜씨 좀 볼까?"</span>,
+    <span class="k">"actionAfter"</span>: <span class="s">"START_GAME"</span> } ] },
+{ <span class="k">"scriptType"</span>: <span class="s">"Mid_B1"</span>, <span class="k">"events"</span>: [
+  { <span class="k">"type"</span>: <span class="s">"DIALOGUE"</span>, <span class="k">"speaker"</span>: <span class="s">"Player"</span>, <span class="k">"position"</span>: <span class="s">"Left"</span>,
+    <span class="k">"text"</span>: <span class="s">"팥붕, 슈붕, 팥붕, 슈붕…"</span>, <span class="k">"beats"</span>: 6 }, <span class="c">…</span> ] },
+{ <span class="k">"scriptType"</span>: <span class="s">"Outro"</span>, <span class="k">"events"</span>: [ <span class="c">…</span>
+    <span class="k">"actionAfter"</span>: <span class="s">"SHOW_CLEAR_UI"</span> } ] }</pre>
+<p class="note">결과: 기획자가 코드를 고치지 않고 대본만 작성해, 원하는 장면과 연출을 대사 앞뒤로 바로 넣을 수 있게 되었습니다.</p>
+</section>
+
+<section class="sec" id="encore">
+<h2>중간 대화·앵콜·다국어</h2>
+<p class="lead">스테이지 진행 중에도 이야기가 이어지고, 클리어 뒤 바로 다시 도전할 수 있고, 여러 언어로 플레이할 수 있게 만든 기능들입니다.</p>
+<div class="duo">
+<figure><img src="../img/meowody-runtalk.webp" alt="달리는 동안 박자에 맞춰 넘어가는 실시간 대화창"><figcaption>달리는 동안 박자에 맞춰 넘어가는 실시간 대화</figcaption></figure>
+<figure><img src="../img/meowody-ja.webp" alt="파스텔타운 인트로 대사에 일본어가 적용된 화면"><figcaption>파스텔타운 인트로 대사, 일본어 적용 화면</figcaption></figure>
+</div>
+<div class="cols">
+<div><h3>중간 대화 트리거</h3><p>튜토리얼과 스테이지 중간 이야기를 위해, 맵에 트리거만 놓으면 대화가 나오도록 만들었습니다. 트리거마다 게임을 멈추고 대화하는 방식, 달리면서 전체 대화창을 띄우는 방식, 작은 대화창만 띄우는 방식 중 하나를 고를 수 있습니다.</p></div>
+<div class="prob"><h3>앵콜 카운트다운이 멈추던 문제</h3><p>앵콜은 스테이지를 클리어한 뒤 제한 시간 안에 이어서 도전할지 고르는 기능입니다. 결과창을 띄울 때 게임 시간을 멈추기(<code>timeScale 0</code>) 때문에 같은 시간으로 세던 카운트다운도 함께 멈췄습니다. 카운트다운만 <code>unscaledDeltaTime</code>으로 세도록 바꾸고, 클리어 뒤에는 플레이어가 장애물 피해 없이 화면 밖으로 달려 나가도록 퇴장 처리를 넣었습니다.</p></div>
+</div>
+<div class="solo" style="margin-top:32px">
+<h3>다국어 지원 구조</h3>
+<p>기획 스프레드시트의 CSV 문자열 테이블(id, ko, en, ja)을 읽어 언어별 문구를 관리합니다. 언어가 바뀌면 이벤트로 알려 화면의 문구, 폰트, 글자 크기를 즉시 교체하고, 대사 JSON도 언어 폴더의 번역본을 먼저 읽고 없으면 한국어 원본을 씁니다.</p>
+<p style="margin-top:16px;color:var(--soft);font-size:14px">시작 언어를 정하는 순서</p>
+<div class="chain"><span>게임 안에서 고른 언어</span><i>→</i><span>Steam 언어</span><i>→</i><span>OS 언어</span><i>→</i><span>영어</span></div>
+<p style="margin-top:10px;color:var(--soft);font-size:14px">문구를 찾는 순서</p>
+<div class="chain"><span>현재 언어</span><i>→</i><span>한국어</span><i>→</i><span>id</span></div>
+</div>
+</section>
+
+<section class="sec" id="ai">
+<h2>구조 개선과 AI 개발 도구 도입</h2>
+<p class="lead">팀원이 늘면서 신·구 구조가 섞인 코드에 여러 브랜치가 동시에 쌓였고, 브랜치를 합친 뒤 예전에 고친 버그가 다시 나타나는 일이 생겼습니다.</p>
+<ol class="steps">
+<li><b>문제</b><span>섞인 구조, 회귀 버그</span></li>
+<li><b>도입</b><span>Claude Code, MCP for Unity</span></li>
+<li><b>해결</b><span>설계 문서, 커밋 기록 추적</span></li>
+<li><b>결과</b><span>노션 기록과 공유</span></li>
+</ol>
+<div class="cols">
+<div><h3>AI 개발 도구 도입</h3><p>Claude Code와 MCP for Unity를 도입해 유니티 에디터와 연결하고, 기능마다 설계 스펙과 구현 계획을 먼저 문서로 정리한 뒤 개발했습니다. 구조·리팩터링 가이드와 품질 기준도 문서로 만든 뒤 어셈블리 정의로 기능별 모듈을 나눴습니다.</p></div>
+<div><h3>회귀 버그 추적</h3><p>병합 뒤 다시 생긴 버그는 Claude Code로 커밋 기록을 검색해 당시 수정 커밋을 찾고, 그 기록에서 원인과 해결 방법을 확인해 다시 고쳤습니다.</p></div>
+<div><h3>결과</h3><p>설명서, 버그 수정 기록, 기능 설명을 노션에 정리해 팀과 공유했습니다. 같은 문제가 생겨도 기록에서 원인을 바로 찾을 수 있는 작업 방식을 만들었습니다.</p></div>
+<div><h3>협업 환경 트러블슈팅</h3><p>VS와 VS Code의 UTF-8 BOM 차이로 깨진 한글 .cs 파일을 복구하고, 브랜치 병합 충돌과 패키지·Library 손상을 해결했습니다.</p></div>
+</div>
+</section>
+</div>
+</div>
+
+<nav class="pager" aria-label="다른 프로젝트">
+<a href="../index.html#games"><small>목록</small><b>전체 게임 보기</b></a>
+<a class="nx" href="ghost-route.html"><small>다음 프로젝트</small><b>Ghost Route</b></a>
+</nav>
+</main>
+
+<button class="totop" id="toTop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer><div class="wrap">© 2026 정혜리</div></footer>
+<script>{
+const vid=document.getElementById('vid');
+vid.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/_ECnoIJOBTM?autoplay=1&rel=0';f.title='Meowody 플레이 영상';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;vid.replaceChildren(f);vid.style.cursor='default'},{once:true});
+const cmp=document.getElementById('cmp'),r=document.getElementById('cmpR');
+const set=v=>{cmp.style.setProperty('--x',v+'%');r.value=v};
+r.addEventListener('input',()=>set(r.value));
+let drag=false;const at=e=>{const b=cmp.getBoundingClientRect();set(Math.round(Math.min(100,Math.max(0,(e.clientX-b.left)/b.width*100))))};
+cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);at(e)});
+cmp.addEventListener('pointermove',e=>{if(drag)at(e)});
+cmp.addEventListener('pointerup',()=>drag=false);
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('json').textContent);cp.textContent='복사됨'}catch(e){cp.textContent='복사하지 못했어요'}setTimeout(()=>cp.textContent='복사',1600)});
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+const tt=document.getElementById('toTop');
+addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>700),{passive:true});
+tt.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+}</script>
+</body>
+</html>
